@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PawCircle — Real pets, daily joy</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script src="/config.js"></script>
 <style>
   :root{--peach:#ff8c66;--peach-dark:#e56b45;--cream:#fff7f0;--ink:#2b211c;--muted:#8a766c;--card:#fff;--line:#f3e2d8;--mint:#2a9d8f;--bad:#d64541}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -222,8 +223,12 @@ function onIncompletePayment(payment){
   return fetch('/api/payments/complete',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({paymentId:payment.identifier,txid:payment.transaction?.txid})});
 }
-try{if(window.Pi)Pi.init({version:'2.0',sandbox:true})}catch(e){console.warn('Pi.init',e)}
+const piReady=(async()=>{try{
+  const cfg=await fetch('/api/config').then(r=>r.json()).catch(()=>({sandbox:true}));
+  if(window.Pi)Pi.init({version:'2.0',sandbox:cfg.sandbox!==false});
+}catch(e){console.warn('Pi.init',e)}})();
 $('#loginBtn').onclick=async()=>{
+  await piReady;
   if(!window.Pi){preview=true;$('#loginBtn').textContent='👋 Preview user';return toast('Preview mode: open in Pi Browser to sign in for real.')}
   try{
     const auth=await Pi.authenticate(['username','payments'],onIncompletePayment);
