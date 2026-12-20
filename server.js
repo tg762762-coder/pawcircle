@@ -5,6 +5,8 @@ const crypto = require('crypto');
 
 const app = express();
 app.use(express.json({ limit: '2mb' })); // pet photos as data URLs (demo scale)
+app.get('/api/health', (req, res) => res.json({ ok: true, service: 'pawcircle', piConfigured: !!PI_API_KEY }));
+app.get('/validation-key.txt', (req, res) => res.type('text').send(process.env.PI_VALIDATION_KEY || ''));
 app.use(express.static('public'));
 
 const PI_API_BASE = 'https://api.minepi.com/v2';
