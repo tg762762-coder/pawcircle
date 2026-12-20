@@ -5,7 +5,10 @@ const crypto = require('crypto');
 
 const app = express();
 app.use(express.json({ limit: '2mb' })); // pet photos as data URLs (demo scale)
-app.get('/api/health', (req, res) => res.json({ ok: true, service: 'pawcircle', piConfigured: !!PI_API_KEY }));
+const PI_SANDBOX = process.env.PI_SANDBOX !== 'false'; // Production (Mainnet) service sets PI_SANDBOX=false
+app.get('/api/health', (req, res) => res.json({ ok: true, service: 'pawcircle', piConfigured: !!PI_API_KEY, sandbox: PI_SANDBOX }));
+app.get('/api/config', (req, res) => res.json({ sandbox: PI_SANDBOX }));
+app.get('/config.js', (req, res) => res.type('js').send(`window.PAW_SANDBOX=${process.env.PI_SANDBOX !== 'false'};`));
 app.get('/validation-key.txt', (req, res) => res.type('text').send(process.env.PI_VALIDATION_KEY || ''));
 app.use(express.static('public'));
 
