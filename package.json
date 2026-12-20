@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "description": "PawCircle - real pets, daily joy (Pi Next hackathon)",
+  "main": "server.js",
+  "name": "pawcircle",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=18"
+  }
+}

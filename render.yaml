@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: pawcircle
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PI_API_KEY
+        sync: false
