@@ -222,12 +222,12 @@ function onIncompletePayment(payment){
   return fetch('/api/payments/complete',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({paymentId:payment.identifier,txid:payment.transaction?.txid})});
 }
-try{if(window.Pi)Pi.init({version:'2.0',sandbox:true})}catch(e){preview=true}
+try{if(window.Pi)Pi.init({version:'2.0',sandbox:true})}catch(e){console.warn('Pi.init',e)}
 $('#loginBtn').onclick=async()=>{
   if(!window.Pi){preview=true;$('#loginBtn').textContent='👋 Preview user';return toast('Preview mode: open in Pi Browser to sign in for real.')}
   try{
     const auth=await Pi.authenticate(['username','payments'],onIncompletePayment);
-    accessToken=auth.accessToken;
+    accessToken=auth.accessToken;preview=false;
     const res=await fetch('/api/verify',{method:'POST',headers:{Authorization:`Bearer ${accessToken}`}});
     if(!res.ok)throw new Error('verify failed');
     $('#loginBtn').textContent='👋 '+auth.user.username;toast('Signed in with Pi.');
